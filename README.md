@@ -41,3 +41,39 @@ Dự án tập trung nghiên cứu ảnh hưởng của Time Quantum đến hi�
 - Visual Studio Code (khuyến nghị).
 
 Các thư viện Python được liệt kê trong file `requirements.txt`.
+
+## 5. Cài đặt dự án
+
+### Bước 1: Clone repository
+
+```bash
+git clone https://github.com/nq1711/OS_SCH_04.git
+cd OS_SCH_04
+```
+
+### Bước 2: Tạo môi trường ảo
+
+```bash
+python -m venv .venv
+```
+
+### Bước 3: Kích hoạt môi trường ảo
+
+Trên Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Bước 4: Cài đặt thư viện
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Bước 5: Chạy chương trình
+
+```bash
+python src/main.py
+```
