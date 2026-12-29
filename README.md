@@ -21,3 +21,23 @@ Dự án tập trung nghiên cứu ảnh hưởng của Time Quantum đến hi�
 - Thử nghiệm với nhiều giá trị Time Quantum.
 - So sánh và phân tích các chỉ số hiệu suất.
 - Trực quan hóa quá trình thực thi bằng giao diện đồ họa.
+
+## 3. Công nghệ sử dụng
+
+| Công nghệ | Vai trò |
+|---|---|
+| Python 3.12 | Ngôn ngữ lập trình chính |
+| PySide6 | Xây dựng giao diện Desktop GUI |
+| Matplotlib | Trực quan hóa biểu đồ Gantt |
+| Pytest | Kiểm thử chương trình |
+| Git & GitHub | Quản lý mã nguồn và làm việc nhóm |
+| CSV | Lưu trữ dữ liệu đầu vào và đầu ra |
+
+## 4. Yêu cầu hệ thống
+
+- Windows 10 hoặc Windows 11.
+- Python 3.12 trở lên.
+- Git.
+- Visual Studio Code (khuyến nghị).
+
+Các thư viện Python được liệt kê trong file `requirements.txt`.
