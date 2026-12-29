@@ -36,7 +36,7 @@ Dự án tập trung nghiên cứu ảnh hưởng của Time Quantum đến hi�
 ## 4. Yêu cầu hệ thống
 
 - Windows 10 hoặc Windows 11.
-- Python 3.12 trở lên.
+- Python 3.12.x
 - Git.
 - Visual Studio Code (khuyến nghị).
 
