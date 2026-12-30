@@ -77,3 +77,19 @@ def test_run_simulation_same_arrival_time():
         {"ProcessID": "P3", "Start": 4, "End": 5},
         {"ProcessID": "P1", "Start": 5, "End": 6},
     ]
+
+def test_run_simulation_summary():
+    processes = [
+        {"ProcessID": "P1", "ArrivalTime": 0, "BurstTime": 5},
+        {"ProcessID": "P2", "ArrivalTime": 1, "BurstTime": 3},
+    ]
+
+    result = run_simulation(processes, 2)
+
+    assert result["summary"] == {
+        "ProcessCount": 2,
+        "TimeQuantum": 2,
+        "AverageWaitingTime": 3.0,
+        "AverageTurnaroundTime": 7.0,
+        "AverageResponseTime": 0.5,
+    }
