@@ -39,6 +39,15 @@ def test_run_simulation_invalid_time_quantum():
     with pytest.raises(ValueError):
         run_simulation(processes, 0)
 
+@pytest.mark.parametrize("time_quantum", [-1, 2.5, True, 0])
+def test_run_simulation_invalid_time_quantum_values(time_quantum):
+    processes = [
+        {"ProcessID": "P1", "ArrivalTime": 0, "BurstTime": 5},
+    ]
+
+    with pytest.raises(ValueError):
+        run_simulation(processes, time_quantum)
+
 def test_run_simulation_single_process():
     processes = [
         {"ProcessID": "P1", "ArrivalTime": 0, "BurstTime": 5},

@@ -18,8 +18,12 @@ def run_simulation(processes, time_quantum):
     if not processes:
         raise ValueError("Process list cannot be empty")
 
-    if time_quantum <= 0:
-        raise ValueError("Time Quantum must be greater than 0")
+    if (
+        not isinstance(time_quantum, int)
+        or isinstance(time_quantum, bool)
+        or time_quantum <= 0
+    ):
+        raise ValueError("Time Quantum must be a positive integer")
 
     gantt_chart, process_results = round_robin(
         processes,
