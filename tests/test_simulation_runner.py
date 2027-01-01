@@ -102,3 +102,33 @@ def test_run_simulation_summary():
         "AverageTurnaroundTime": 7.0,
         "AverageResponseTime": 0.5,
     }
+
+def test_run_simulation_time_quantum_greater_than_burst_time():
+    processes = [
+        {"ProcessID": "P1", "ArrivalTime": 0, "BurstTime": 3},
+        {"ProcessID": "P2", "ArrivalTime": 1, "BurstTime": 2},
+    ]
+
+    result = run_simulation(processes, 8)
+
+    assert result["gantt_chart"] == [
+        {"ProcessID": "P1", "Start": 0, "End": 3},
+        {"ProcessID": "P2", "Start": 3, "End": 5},
+    ]
+
+    assert result["process_results"] == [
+        {
+            "ProcessID": "P1",
+            "CompletionTime": 3,
+            "TurnaroundTime": 3,
+            "WaitingTime": 0,
+            "ResponseTime": 0,
+        },
+        {
+            "ProcessID": "P2",
+            "CompletionTime": 5,
+            "TurnaroundTime": 4,
+            "WaitingTime": 2,
+            "ResponseTime": 2,
+        },
+    ]
