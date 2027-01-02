@@ -179,3 +179,59 @@ GUI phải gọi module simulation để thực hiện mô phỏng, không tự 
 6. Mỗi thành viên làm việc trên branch riêng và tạo Pull Request vào branch `develop`.
 7. Code cần được kiểm tra và chạy test trước khi merge.
 8. Branch `main` chỉ chứa phiên bản ổn định đã được tích hợp và kiểm thử.
+
+
+## 10. Quy ước dữ liệu đầu ra CSV (CSV Output)
+
+Sau khi mô phỏng hoàn tất, hệ thống hỗ trợ xuất ba tệp CSV:
+
+### 10.1. Gantt Chart (`gantt_chart.csv`)
+
+Lưu các đoạn hoạt động của CPU theo thứ tự thời gian.
+
+Các cột:
+
+| Trường | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| Type | String | PROCESS, CONTEXT_SWITCH hoặc IDLE |
+| ProcessID | String | Mã tiến trình; để trống nếu không phải PROCESS |
+| Start | Integer | Thời điểm bắt đầu |
+| End | Integer | Thời điểm kết thúc |
+
+### 10.2. Process Results (`process_results.csv`)
+
+Lưu kết quả thực thi của từng tiến trình.
+
+Các cột:
+
+| Trường | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| ProcessID | String | Mã tiến trình |
+| CompletionTime | Integer | Thời điểm hoàn thành |
+| TurnaroundTime | Integer | Tổng thời gian hoàn thành vòng đời |
+| WaitingTime | Integer | Tổng thời gian chờ |
+| ResponseTime | Integer | Thời gian phản hồi |
+
+### 10.3. Simulation Summary (`simulation_summary.csv`)
+
+Lưu các chỉ số tổng hợp của lần mô phỏng.
+
+Các cột:
+
+| Trường | Kiểu dữ liệu | Ý nghĩa |
+|---|---|---|
+| ProcessCount | Integer | Tổng số tiến trình |
+| TimeQuantum | Integer | Giá trị Time Quantum |
+| ContextSwitchCost | Integer | Chi phí một lần chuyển ngữ cảnh |
+| ContextSwitchCount | Integer | Số lần chuyển ngữ cảnh |
+| OverheadTime | Integer | Tổng thời gian chuyển ngữ cảnh |
+| AverageWaitingTime | Float | Thời gian chờ trung bình |
+| AverageTurnaroundTime | Float | Thời gian hoàn thành vòng đời trung bình |
+| AverageResponseTime | Float | Thời gian phản hồi trung bình |
+
+### 10.4. Quy tắc xuất dữ liệu
+
+1. Tên cột trong CSV phải thống nhất với dữ liệu trả về từ module simulation.
+2. Dữ liệu Gantt Chart phải giữ nguyên thứ tự thời gian.
+3. Các giá trị số phải được xuất đúng kiểu dữ liệu và không bị chuyển thành chuỗi không cần thiết.
+4. Ba tệp CSV phải tương ứng với cùng một lần mô phỏng.
